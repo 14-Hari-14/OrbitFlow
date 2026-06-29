@@ -1,0 +1,51 @@
+# User Specifications
+objective.md
+project_analysis.md
+
+# IDE / Tool Cache Directories
+.qodo/
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Local Configuration files
+.env
+.env.*
+!.env.example
+
+# Frontend Dependencies & Builds
+node_modules/
+.next/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python virtual environments and caches
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Databases / Persistence
+*.db
+*.sqlite
+*.sqlite3
+pgdata/

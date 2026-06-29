@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-heading: "Inter", "Outfit", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "Monaco", "Cascadia Mono", monospace;
+  
+  /* Palette definitions in space-separated RGB numbers */
+  --palette-bg: 245 245 245;
+  --palette-primary: 118 171 174;
+  --palette-dark: 48 56 65;
+  --palette-accent: 255 87 34;
+  --palette-sand: 232 236 239;
+  --palette-mist: 255 255 255;
+
+  --background: rgb(var(--palette-bg));
+  --foreground: rgb(var(--palette-dark));
+  --panel: rgba(var(--palette-mist), 0.85);
+  --panel-border: rgba(var(--palette-dark), 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at top left, rgba(118, 171, 174, 0.15), transparent 35%),
+    radial-gradient(circle at top right, rgba(255, 87, 34, 0.1), transparent 30%),
+    linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 40%, #EEEEEE 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(33, 27, 22, 0.02), rgba(33, 27, 22, 0.02)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23996745' fill-opacity='0.08'%3E%3Ccircle cx='10' cy='12' r='1'/%3E%3Ccircle cx='60' cy='40' r='1'/%3E%3Ccircle cx='110' cy='16' r='1'/%3E%3Ccircle cx='34' cy='88' r='1'/%3E%3Ccircle cx='90' cy='66' r='1'/%3E%3Ccircle cx='122' cy='118' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+}
+
+.field {
+  @apply w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink shadow-sm outline-none transition;
+}
+
+.field:focus {
+  border-color: rgb(var(--palette-primary));
+  box-shadow: 0 0 0 2px rgba(var(--palette-primary), 0.2);
+  outline: none;
+}
+
+.button-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-mist transition hover:bg-clay;
+}
+
+.button-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-black/10 bg-white/80 px-5 py-3 text-sm font-medium text-ink transition hover:border-clay hover:text-clay;
+}
+
+/* Dark Mode Variables and Overrides */
+.dark {
+  color-scheme: dark;
+  --palette-bg: 18 20 26;          /* #12141A */
+  --palette-dark: 229 231 235;    /* #E5E7EB */
+  --palette-primary: 138 191 194; /* Brighter teal */
+  --palette-accent: 255 107 54;   /* Brighter orange */
+  --palette-sand: 38 46 55;       /* Dark secondary background */
+  --palette-mist: 30 35 45;       /* Dark panel background */
+  
+  --background: rgb(var(--palette-bg));
+  --foreground: rgb(var(--palette-dark));
+  --panel: rgba(var(--palette-mist), 0.85);
+  --panel-border: rgba(255, 255, 255, 0.08);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(118, 171, 174, 0.08), transparent 35%),
+    radial-gradient(circle at top right, rgba(255, 87, 34, 0.05), transparent 30%),
+    linear-gradient(180deg, #16181F 0%, #12141A 40%, #0C0D11 100%);
+}
+
+.dark select,
+.dark input,
+.dark textarea {
+  color-scheme: dark;
+}
+
+.dark .field {
+  background-color: rgba(30, 35, 45, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--foreground);
+}
+
+.dark .button-secondary {
+  background-color: rgba(30, 35, 45, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--foreground);
+}
+
+.dark .button-secondary:hover {
+  color: rgb(var(--palette-primary));
+  border-color: rgb(var(--palette-primary));
+}
+
+.dark .bg-white {
+  background-color: var(--panel) !important;
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(30, 35, 45, 0.8) !important;
+}
+
+.dark .bg-white\/75 {
+  background-color: rgba(30, 35, 45, 0.75) !important;
+}
+
+.dark .bg-white\/70 {
+  background-color: rgba(30, 35, 45, 0.7) !important;
+}
+
+.dark .bg-canvas\/30 {
+  background-color: rgba(18, 20, 26, 0.3) !important;
+}
+
+.dark .bg-canvas\/40 {
+  background-color: rgba(18, 20, 26, 0.4) !important;
+}
+
+.dark .bg-canvas {
+  background-color: rgba(18, 20, 26, 0.6) !important;
+}
+
+.dark .border-black\/5 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.dark .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .border-black\/\[0\.02\] {
+  border-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+.dark .border-black\/\[0\.03\] {
+  border-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.dark .border-black\/\[0\.04\] {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.dark .text-ink\/75 {
+  color: rgba(229, 231, 235, 0.75) !important;
+}
+
+.dark .text-ink\/70 {
+  color: rgba(229, 231, 235, 0.7) !important;
+}
+
+.dark .text-ink\/65 {
+  color: rgba(229, 231, 235, 0.65) !important;
+}
+
+.dark .text-ink\/60 {
+  color: rgba(229, 231, 235, 0.6) !important;
+}
+
+.dark .text-ink\/55 {
+  color: rgba(229, 231, 235, 0.55) !important;
+}
+
+.dark .text-ink\/50 {
+  color: rgba(229, 231, 235, 0.5) !important;
+}
+
+.dark .text-ink\/45 {
+  color: rgba(229, 231, 235, 0.45) !important;
+}
+
+.dark .text-ink\/40 {
+  color: rgba(229, 231, 235, 0.4) !important;
+}
+
+.dark .text-ink\/35 {
+  color: rgba(229, 231, 235, 0.35) !important;
+}
+
+.dark .text-ink\/30 {
+  color: rgba(229, 231, 235, 0.3) !important;
+}
+
